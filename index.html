@@ -13,7 +13,7 @@
     :root{--ink:#303136;--muted:#686a73;--paper:#b0b2be;--card:#fff;--dark:#484848;--dark2:#393939;--line:#d9dae0;--soft:#f7f7f9;--danger:#a43b31;--shadow:0 20px 55px rgba(72,72,72,.14)}
     *{box-sizing:border-box}[hidden]{display:none!important}
     html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans TC","Segoe UI",sans-serif;line-height:1.55}
-    button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}a{color:inherit}
+    button,input{font:inherit;color:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed}a{color:inherit}
     :focus-visible{outline:2px solid var(--dark);outline-offset:2px}
     .shell{min-height:100vh;display:grid;grid-template-columns:minmax(270px,35%) 1fr}
     .brand{position:sticky;top:0;height:100vh;overflow:hidden;background:var(--dark);color:#fff;padding:clamp(32px,5vw,72px);display:flex;flex-direction:column;justify-content:space-between}
@@ -39,7 +39,7 @@
     .cal button[aria-pressed=true],.times button[aria-pressed=true]{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:700}
     .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field>label,.field>legend{display:block;font-size:12px;font-weight:700;margin-bottom:8px;padding:0}
     fieldset.field{border:0;margin:0;padding:0;min-width:0}
-    .field input,.field textarea{width:100%;height:50px;border:1px solid var(--line);background:#fbfbfc;border-radius:3px;padding:12px 15px;outline-offset:0}.field textarea{height:84px;resize:vertical}
+    .field input{width:100%;height:50px;border:1px solid var(--line);background:#fbfbfc;border-radius:3px;padding:12px 15px;outline-offset:0}
     .segment{display:grid;grid-template-columns:1fr 1fr;height:50px}.segment label{position:relative}.segment input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
     .segment span{display:flex;align-items:center;justify-content:center;height:100%;border:1px solid var(--line);font-size:14px;pointer-events:none}.segment label+label span{border-left:0}
     .segment input:checked+span{background:var(--dark);border-color:var(--dark);color:#fff;font-weight:700}.segment input:focus-visible+span{outline:2px solid var(--dark);outline-offset:2px}
@@ -100,7 +100,7 @@
               <div class="field"><label for="surname">姓氏</label><input id="surname" maxlength="10" autocomplete="family-name" placeholder="例如：王"><p class="err" id="surnameErr" role="alert" hidden></p></div>
               <fieldset class="field"><legend>稱呼</legend><div class="segment"><label><input type="radio" name="title" value="先生"><span>先生</span></label><label><input type="radio" name="title" value="小姐"><span>小姐</span></label></div><p class="err" id="titleErr" role="alert" hidden></p></fieldset>
               <div class="field"><label for="phone">手機號碼</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="10" placeholder="09xxxxxxxx"><p class="err" id="phoneErr" role="alert" hidden></p></div>
-              <div class="field"><label for="memo">備註（選填）</label><textarea id="memo" maxlength="200" placeholder="過敏食材、慶生等"></textarea></div>
+              <div class="field"><label for="memo">備註（選填）</label><input id="memo" maxlength="200" placeholder="過敏食材、慶生等"></div>
             </div>
             <label class="check" id="barCheck"><input type="checkbox" id="bar"><span>座位區訂滿時，可以接受吧台區（有兒童時不安排吧台）</span></label>
           </section>
